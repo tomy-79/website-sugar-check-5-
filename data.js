@@ -5,7 +5,7 @@ const DAILY_LIMIT_GRAM = 50;
 const DEFAULT_DAILY_LIMIT_GRAM = 50;
 const GRAM_PER_TSP = 4;
 const MAX_COMPARE_ITEMS = 6;
-const STORAGE_KEY = 'sugar_check_storage_v27';
+const STORAGE_KEY = 'sugar_check_storage_v28';
 
 const PRODUCTS = [
   {
@@ -59,7 +59,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Susu sapi segar (100%), penstabil nabati."
   },
   {
     "id": "frisian-flag-full-cream",
@@ -111,7 +113,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Frisian Flag Indonesia",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 10g), tanpa gula pasir tambahan."
   },
   {
     "id": "bear-brand-original",
@@ -163,7 +167,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "100% susu sapi steril murni."
   },
   {
     "id": "cimory-uht-milk",
@@ -215,7 +221,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 12g), tanpa gula pasir tambahan."
   },
   {
     "id": "greenfields-fresh-milk",
@@ -267,7 +275,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Greenfields Indonesia",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 11g), tanpa gula pasir tambahan."
   },
   {
     "id": "vsoy-unsweetened",
@@ -319,7 +329,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Green Spot Co., Ltd.",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 2g), tanpa gula pasir tambahan."
   },
   {
     "id": "almond-unsweetened-137",
@@ -371,7 +383,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Simple Foods Co., Ltd.",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 1g), tanpa gula pasir tambahan."
   },
   {
     "id": "buavita-jambu",
@@ -423,7 +437,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Unilever Indonesia Tbk",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "floridina-orange",
@@ -476,7 +492,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air, gula, bulir jeruk (3,5%), konsentrat sari buah jeruk, pengatur keasaman, perisa sintetik jeruk, vitamin C."
   },
   {
     "id": "minute-maid-pulpy",
@@ -528,7 +546,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "country-choice-jus",
@@ -580,7 +600,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "buavita-apel",
@@ -632,7 +654,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Unilever Indonesia Tbk",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cold-pressed-tomato",
@@ -684,7 +708,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Naked Press Indonesia",
+    "ingredients": "Bahan baku juice alami (sumber gula alami 4g), tanpa gula pasir tambahan."
   },
   {
     "id": "rejuve-green-celery",
@@ -736,7 +762,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Sewu Segar Primatama",
+    "ingredients": "Bahan baku juice alami (sumber gula alami 3g), tanpa gula pasir tambahan."
   },
   {
     "id": "cimory-drink-blueberry",
@@ -788,7 +816,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cimory-drink-strawberry",
@@ -840,7 +870,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cimory-squeeze-original",
@@ -892,7 +924,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cimory-squeeze-strawberry",
@@ -944,7 +978,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kin-bulgarian-blueberry",
@@ -996,7 +1032,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT ABC Kogen Dairy",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "heavenly-blush-plain",
@@ -1048,7 +1086,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Heavenly Nutrition Indonesia",
+    "ingredients": "Bahan baku yogurt alami (sumber gula alami 5g), tanpa gula pasir tambahan."
   },
   {
     "id": "biokul-plain-drink",
@@ -1100,7 +1140,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Diamond Cold Storage",
+    "ingredients": "Bahan baku yogurt alami (sumber gula alami 4g), tanpa gula pasir tambahan."
   },
   {
     "id": "good-day-coffee",
@@ -1152,7 +1194,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "abc-coffee-milk",
@@ -1204,7 +1248,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Santos Jaya Abadi / PT Heinz ABC Indonesia",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "tora-cafe-cappuccino",
@@ -1256,7 +1302,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Torabika Eka Semesta (Mayora Group)",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopi-kenangan-aren",
@@ -1308,7 +1356,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Bumi Berkah Boga (Kopi Kenangan)",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nescafe-ice-black-zero",
@@ -1360,7 +1410,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Bahan utama kopi murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "ucc-black-unsweetened",
@@ -1412,7 +1464,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "UCC Ueshima Coffee Co., Ltd.",
+    "ingredients": "Bahan utama kopi murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "americano-less-sugar",
@@ -1464,11 +1518,13 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-pucuk-melati",
-    "name": "Teh Melati",
+    "name": "Teh Pucuk Harum Jasmine",
     "brand": "Teh Pucuk Harum",
     "category": "Teh",
     "packagingType": "rtd",
@@ -1480,32 +1536,32 @@ const PRODUCTS = [
       "8996001600146"
     ],
     "imageUrl": "",
-    "sugarPerPack": 28,
+    "sugarPerPack": 26.3,
     "servingsPerPack": 2,
-    "sugarPerServing": 14,
-    "sugarPer100ml": 8.0,
-    "teaspoons": 7.0,
+    "sugarPerServing": 13.1,
+    "sugarPer100ml": 7.5,
+    "teaspoons": 6.58,
     "sugarLevel": "Tinggi",
     "diabeticSafe": "Tidak",
     "naturalSugar": 0,
-    "addedSugar": 28,
+    "addedSugar": 26.3,
     "sweetenerType": "gula_tambahan",
     "caffeineMg": 25,
-    "labelAlert": "2 sajian per kemasan — total gula adalah 2x angka per sajian",
-    "calories": 120,
+    "labelAlert": "2 takaran saji per botol (7,5g/100 ml × 350 ml ≈ 26,3g total gula)",
+    "calories": 101.5,
     "fat": 0,
     "satFat": 0,
-    "carbs": 30,
+    "carbs": 26.3,
     "protein": 0,
     "sodium": 30,
-    "summary": "Teh melati kemasan paling populer di kantin dan minimarket. Waspadai 2 takaran saji pada label.",
-    "servingNote": "Jebakan label: tertulis 14g per sajian, padahal 1 botol = 2 sajian sehingga totalnya 28g gula (7 sdt).",
-    "sugarTypeNote": "100% gula tambahan (28g sukrosa) tanpa kandungan serat atau protein.",
+    "summary": "Teh melati kemasan populer (Teh Pucuk Harum Jasmine). Mengandung 7,5g gula per 100 ml atau sekitar 26,3g gula dalam 1 botol 350 ml.",
+    "servingNote": "Berdasarkan nilai gizi per 100 ml (7,5g gula & ~29 kkal), 1 botol penuh 350 ml mengandung sekitar 26,3g gula (≈ 6,6 sendok teh) dan 101,5 kkal.",
+    "sugarTypeNote": "Gula berada di urutan ke-2 komposisi setelah air; seluruh 26,3g merupakan gula tambahan tanpa serat atau protein.",
     "alternativeIds": [
       "ito-en-oiocha",
       "teh-botol-tawar"
     ],
-    "searchKeywords": "teh melati, teh pucuk harum, teh, siap minum, gula tinggi",
+    "searchKeywords": "teh pucuk harum jasmine, teh melati, teh pucuk harum, teh, siap minum, gula tinggi, 8996001600146, 8996001600269",
     "featureVector7D": [
       0.7,
       0.7,
@@ -1517,7 +1573,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Fresindo Jaya / Mayora",
+    "ingredients": "Air, gula, teh melati (0,5%), perisa sintetik bunga melati, dan penstabil."
   },
   {
     "id": "frestea-apel",
@@ -1569,7 +1627,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-botol-original",
@@ -1621,7 +1681,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air, gula, ekstrak teh melati."
   },
   {
     "id": "teh-pucuk-less-sugar",
@@ -1673,7 +1735,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Fresindo Jaya / Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ito-en-oiocha",
@@ -1725,7 +1789,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Ito En Ultrajaya Wholesale",
+    "ingredients": "Air, daun teh hijau Jepang, antioksidan asam askorbat (Vitamin C)."
   },
   {
     "id": "teh-botol-tawar",
@@ -1777,7 +1843,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air, ekstrak teh melati (daun teh dan bunga melati)."
   },
   {
     "id": "ichitan-unsweetened",
@@ -1829,7 +1897,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Ichi Tan Indonesia",
+    "ingredients": "Bahan utama teh murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "hydro-coco-250",
@@ -1881,7 +1951,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Air kelapa asli, konsentrat air kelapa, pengatur keasaman asam sitrat, antioksidan asam askorbat."
   },
   {
     "id": "hydro-coco-500",
@@ -1933,7 +2005,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 20g), tanpa gula pasir tambahan."
   },
   {
     "id": "wong-coco-air-kelapa",
@@ -1985,7 +2059,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Keong Nusantara Abadi",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 9g), tanpa gula pasir tambahan."
   },
   {
     "id": "kara-coconut-water",
@@ -2037,7 +2113,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Kara Santan Pertama (Sambu Group)",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 11g), tanpa gula pasir tambahan."
   },
   {
     "id": "cocobit-air-kelapa",
@@ -2089,7 +2167,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar ice coconut, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "hydro-coco-mini-zero",
@@ -2141,7 +2221,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 5g), tanpa gula pasir tambahan."
   },
   {
     "id": "air-kelapa-murni-200",
@@ -2193,7 +2275,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Asiatic Agro Industry Co., Ltd.",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 4g), tanpa gula pasir tambahan."
   },
   {
     "id": "coca-cola-original",
@@ -2245,7 +2329,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air berkarbonasi, gula, pewarna karamel kelas IV, pengatur keasaman asam fosfat, perisa alami, kafein."
   },
   {
     "id": "sprite-original",
@@ -2297,7 +2383,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air berkarbonasi, gula, pengatur keasaman (asam sitrat, natrium sitrat), perisa alami lemon-jeruk nipis."
   },
   {
     "id": "fanta-orange",
@@ -2349,7 +2437,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air berkarbonasi, gula, pengatur keasaman asam sitrat, perisa sintetik jeruk, pengawet natrium benzoat, pewarna makanan."
   },
   {
     "id": "pepsi-original",
@@ -2401,7 +2491,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PepsiCo / PT Anugerah Indofood Barokah Makmur",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "big-cola-original",
@@ -2453,7 +2545,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT AJE Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "coca-cola-zero",
@@ -2505,7 +2599,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air berkarbonasi, pewarna karamel kelas IV, pengatur keasaman (asam fosfat, natrium sitrat), pemanis buatan (aspartam, asesulfam-K), pengawet natrium benzoat, perisa alami, kafein."
   },
   {
     "id": "sprite-zero",
@@ -2557,7 +2653,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "pepsi-black",
@@ -2609,7 +2707,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PepsiCo / PT Anugerah Indofood Barokah Makmur",
+    "ingredients": "Air/bahan dasar soda, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "fanta-zero-sugar",
@@ -2661,7 +2761,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "frestea-less-sugar",
@@ -2713,7 +2815,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "indomilk-uht-plain",
@@ -2765,7 +2869,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Indolakto (Indofood CBP)",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 11g), tanpa gula pasir tambahan."
   },
   {
     "id": "diamond-fresh-milk-plain",
@@ -2817,7 +2923,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Diamond Cold Storage",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 11g), tanpa gula pasir tambahan."
   },
   {
     "id": "oatside-barista-blend",
@@ -2869,7 +2977,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "Oatside Pte. Ltd.",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 6g), tanpa gula pasir tambahan."
   },
   {
     "id": "aqua-air-mineral",
@@ -2921,7 +3031,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Investama (Danone-AQUA)",
+    "ingredients": "100% air mineral pegunungan."
   },
   {
     "id": "le-minerale",
@@ -2974,7 +3086,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Fresindo Jaya / Mayora",
+    "ingredients": "100% air mineral pegunungan alami."
   },
   {
     "id": "cleo-air-murni",
@@ -3026,7 +3140,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sariguna Primatirta Tbk (Tanobel)",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "ades-air-mineral",
@@ -3078,7 +3194,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "nestle-pure-life",
@@ -3130,7 +3248,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "pristine-8-plus",
@@ -3182,7 +3302,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Super Wahana Tehno (Sinarmas)",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "vit-air-mineral",
@@ -3234,7 +3356,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Investama (Danone-AQUA)",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "club-air-mineral",
@@ -3286,7 +3410,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Sukses Perkasa (Indofood)",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "evian-natural-mineral",
@@ -3338,7 +3464,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Danone Waters",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "nescafe-classic-sachet",
@@ -3390,7 +3518,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "kapal-api-special-tanpa-gula",
@@ -3442,7 +3572,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "good-day-freeze-tanpa-gula",
@@ -3494,7 +3626,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Bahan baku energi & saset alami (sumber gula alami 1g), tanpa gula pasir tambahan."
   },
   {
     "id": "torabika-kopi-tanpa-gula",
@@ -3546,7 +3680,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Torabika Eka Semesta (Mayora Group)",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "abc-kopi-bubuk-tanpa-gula",
@@ -3598,7 +3734,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi / PT Heinz ABC Indonesia",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "indocafe-original-blend-tanpa-gula",
@@ -3650,7 +3788,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sari Incofood Corporation",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "sariwangi-teh-celup",
@@ -3702,7 +3842,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Unilever Indonesia Tbk",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "teh-sosro-celup",
@@ -3754,7 +3896,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "tong-tji-teh-celup",
@@ -3806,7 +3950,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Cahaya Tirta Rasa (Tong Tji)",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "dilmah-ceylon-tea",
@@ -3858,7 +4004,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "Dilmah Ceylon Tea Company",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "lipton-yellow-label-tea",
@@ -3910,7 +4058,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Unilever Indonesia Tbk",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "2tang-teh-celup",
@@ -3962,7 +4112,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Tang Mas",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "kepala-djenggot-teh-hijau",
@@ -4014,7 +4166,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Gunung Subur Sejahtera",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "teh-poci-celup",
@@ -4066,7 +4220,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Gunung Slamat",
+    "ingredients": "Bahan utama energi & saset murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "tropicana-slim-stevia",
@@ -4118,7 +4274,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "tropicana-slim-diabtx",
@@ -4170,7 +4328,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "diabetasol-sweetener-sachet",
@@ -4222,7 +4382,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Air/bahan dasar energi & saset, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "nutrisari-low-sugar",
@@ -4274,7 +4436,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "frestea-hijau-madu",
@@ -4326,7 +4490,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "frestea-teh-melati",
@@ -4378,7 +4544,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "fanta-fruit-punch",
@@ -4430,7 +4598,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "milo-pro-uht",
@@ -4482,7 +4652,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "pocari-sweat-500",
@@ -4535,7 +4707,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Amerta Indah Otsuka",
+    "ingredients": "Air, gula, pengatur keasaman asam sitrat, natrium sitrat, natrium klorida, kalium klorida, kalsium laktat, magnesium karbonat, antioksidan asam askorbat, perisa sitrus."
   },
   {
     "id": "mizone-isotonik",
@@ -4587,7 +4761,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tirta Investama (Danone-AQUA)",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "hydroplus-isotonik",
@@ -4639,7 +4815,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "heavenly-blush-yogurt-drink",
@@ -4691,7 +4869,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Heavenly Nutrition Indonesia",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "biokul-yogurt-drink",
@@ -4743,7 +4923,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Diamond Cold Storage",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "yakult-original",
@@ -4795,7 +4977,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Yakult Indonesia Persada",
+    "ingredients": "Air, sukrosa, susu bubuk skim, dekstrosa, perisa identik alami, kultur bakteri Lactobacillus casei Shirota strain."
   },
   {
     "id": "greenfields-yogurt-drink",
@@ -4847,7 +5031,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Greenfields Indonesia",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "elle-vire-yogurt-drink",
@@ -4899,7 +5085,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Elvir (Savencia Fromage & Dairy)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "yummy-yogurt-drink",
@@ -4951,7 +5139,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Yummy Food Utama",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ultra-milk-cokelat",
@@ -5003,7 +5193,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ultra-milk-stroberi",
@@ -5055,7 +5247,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "indomilk-kids-cokelat",
@@ -5107,7 +5301,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Indolakto (Indofood CBP)",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "milo-uht-activ-go",
@@ -5159,7 +5355,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "frisian-flag-milky-cokelat",
@@ -5211,7 +5409,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Frisian Flag Indonesia",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "diamond-uht-cokelat",
@@ -5263,7 +5463,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Diamond Cold Storage",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nescafe-rtd-latte",
@@ -5315,7 +5517,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopiko-78c-coffee-latte",
@@ -5367,7 +5571,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "luwak-white-koffie-rtd",
@@ -5419,7 +5625,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Java Prima Abadi",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "starbucks-frappuccino-mocha",
@@ -5471,7 +5679,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "Starbucks Corporation / PT Sari Coffee Indonesia",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "uht-milk-tea",
@@ -5523,7 +5733,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nu-yogurt-tea",
@@ -5575,7 +5787,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT ABC President Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "calpico-original",
@@ -5627,7 +5841,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Asahi Indofood Beverage Makmur",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "schweppes-tonic-water",
@@ -5679,7 +5895,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "larutan-cap-kaki-tiga-leci",
@@ -5731,7 +5949,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Kino Indonesia Tbk",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "adem-sari-ching-ku",
@@ -5783,7 +6003,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Sari Enesis Indah",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "fanta-grape",
@@ -5835,7 +6057,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "fanta-strawberry",
@@ -5887,7 +6111,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "fanta-orange-vit-c",
@@ -5939,7 +6165,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nutrisari-jeruk-reguler",
@@ -5991,7 +6219,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "marimas-sachet",
@@ -6043,7 +6273,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Marimas Putera Kencana",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "jasjus-sachet",
@@ -6095,7 +6327,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "pop-ice-sachet",
@@ -6147,7 +6381,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Forisa Nusapersada",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "maxtea-tarik-sachet",
@@ -6199,7 +6435,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sari Incofood Corporation",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "tong-tji-teh-tarik-sachet",
@@ -6251,7 +6489,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Cahaya Tirta Rasa (Tong Tji)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "milo-activ-go-sachet",
@@ -6303,7 +6543,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ovaltine-sachet",
@@ -6355,7 +6597,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "AB Food & Beverages (Thailand)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "energen-sachet",
@@ -6407,7 +6651,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "dancow-fortigro-sachet",
@@ -6459,7 +6705,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Bahan baku energi & saset alami (sumber gula alami 10g), tanpa gula pasir tambahan."
   },
   {
     "id": "hilo-teen-sachet",
@@ -6511,7 +6759,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "zee-swizz-chocolate-sachet",
@@ -6563,7 +6813,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "sgm-aktif-sachet",
@@ -6615,7 +6867,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sarihusada Generasi Mahardhika (Danone)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "chocolatos-drink-sachet",
@@ -6667,7 +6921,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Garudafood Putra Putri Jaya Tbk",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopi-kapal-api-mix",
@@ -6719,7 +6975,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "indocafe-coffeemix-sachet",
@@ -6771,7 +7029,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sari Incofood Corporation",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "indocafe-cappuccino-sachet",
@@ -6823,7 +7083,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sari Incofood Corporation",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nescafe-3in1-sachet",
@@ -6875,7 +7137,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "torabika-creamy-latte-sachet",
@@ -6927,7 +7191,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Torabika Eka Semesta (Mayora Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "torabika-cappuccino-sachet",
@@ -6979,7 +7245,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Torabika Eka Semesta (Mayora Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "good-day-mocacinno-sachet",
@@ -7031,7 +7299,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "good-day-carrebian-nut-sachet",
@@ -7083,7 +7353,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "good-day-cappuccino-sachet",
@@ -7135,7 +7407,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi (Kapal Api Group)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "abc-white-coffee-sachet",
@@ -7187,7 +7461,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi / PT Heinz ABC Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "abc-kopi-susu-sachet",
@@ -7239,7 +7515,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Santos Jaya Abadi / PT Heinz ABC Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopiko-brown-coffee-sachet",
@@ -7291,7 +7569,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Mayora Indah Tbk",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "luwak-white-koffie-sachet",
@@ -7343,7 +7623,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Java Prima Abadi",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "sido-muncul-jahe-wangi",
@@ -7395,7 +7677,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Industri Jamu dan Farmasi Sido Muncul Tbk",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "anget-sari-jahe-sachet",
@@ -7447,7 +7731,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Forisa Nusapersada",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "herbadrink-sari-jahe",
@@ -7499,7 +7785,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Konimex",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "frisian-flag-skm-sachet",
@@ -7551,7 +7839,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Frisian Flag Indonesia",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "indomilk-skm-sachet",
@@ -7603,7 +7893,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Indolakto (Indofood CBP)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cap-enaak-skm-sachet",
@@ -7655,7 +7947,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Indolakto (Indofood CBP)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kuku-bima-energ-sachet",
@@ -7707,7 +8001,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Industri Jamu dan Farmasi Sido Muncul Tbk",
+    "ingredients": "Air/bahan dasar energi & saset, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "extra-joss-active-sachet",
@@ -7759,7 +8055,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Bintang Toedjoe (Kalbe Group)",
+    "ingredients": "Air/bahan dasar energi & saset, pemanis buatan/non-kalori, perisa, dan bahan tambahan pangan sesuai izin BPOM."
   },
   {
     "id": "kratingdaeng-botol",
@@ -7811,7 +8109,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Asiasejahtera Perdana Pharmaceutical",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-kotak-melati",
@@ -7863,7 +8163,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-gelas-original",
@@ -7915,7 +8217,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT CS2 Pola Sehat (Orang Tua Group)",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nu-green-tea-original",
@@ -7967,7 +8271,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT ABC President Indonesia",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "pokka-green-tea",
@@ -8019,7 +8325,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Pokka Dima International",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ichi-ocha-melati",
@@ -8071,7 +8379,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Asahi Indofood Beverage Makmur",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "fruit-tea-sosro-apple",
@@ -8123,7 +8433,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-javana-melati",
@@ -8175,7 +8487,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-rio-original",
@@ -8227,7 +8541,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "teh-mountea-apel",
@@ -8279,7 +8595,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Suntory Garuda Beverage",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "milklife-uht-plain",
@@ -8331,7 +8649,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Global Dairi Alami",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 9g), tanpa gula pasir tambahan."
   },
   {
     "id": "milku-uht-cokelat",
@@ -8383,7 +8703,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "abc-juice-jambu",
@@ -8435,7 +8757,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "carton"
+    "bottleType": "carton",
+    "manufacturer": "PT Santos Jaya Abadi / PT Heinz ABC Indonesia",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "wong-coco-nata-de-coco-drink",
@@ -8487,7 +8811,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Keong Nusantara Abadi",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ale-ale-cup",
@@ -8539,7 +8865,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "okky-jelly-drink",
@@ -8591,7 +8919,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Suntory Garuda Beverage",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "jasjus-jelly-drink",
@@ -8643,7 +8973,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "pouch"
+    "bottleType": "pouch",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "freiss-squash-syrup",
@@ -8695,7 +9027,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Indofood CBP Sukses Makmur Tbk",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "golda-coffee-dolce-latte",
@@ -8747,7 +9081,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopi-kenangan-hanya-untukmu-mantancino",
@@ -8799,7 +9135,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Bumi Berkah Boga (Kopi Kenangan)",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "aquarius-isotonik",
@@ -8851,7 +9189,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "powerade-ion4",
@@ -8903,7 +9243,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "isoplus-coco-isotonik",
@@ -8955,7 +9297,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Sayap Mas Utama (Wings Food)",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "hemaviton-energy-drink",
@@ -9007,7 +9351,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Tempo Scan Pacific Tbk",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "wedang-uwuh-instan",
@@ -9059,7 +9405,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "Produsen resmi Tradisional Nusantara",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "sarabba-instan",
@@ -9111,7 +9459,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "Produsen resmi Tradisional Nusantara",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "bandrek-instan",
@@ -9163,7 +9513,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "CV Cintek (Hanjuang)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "bajigur-instan",
@@ -9215,7 +9567,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFFBEB",
     "colorAccent": "#B45309",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "CV Cintek (Hanjuang)",
+    "ingredients": "Air/bahan dasar energi & saset, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "ultra-milk-plain-1000-kardus",
@@ -9267,7 +9621,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "kardus"
+    "bottleType": "kardus",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 44g), tanpa gula pasir tambahan."
   },
   {
     "id": "greenfields-choco-malt-glass",
@@ -9319,7 +9675,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Greenfields Indonesia",
+    "ingredients": "Air/bahan dasar milk, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "anlene-actifit-plain-sachet",
@@ -9371,7 +9729,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EFF6FF",
     "colorAccent": "#1D4ED8",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Fonterra Brands Indonesia",
+    "ingredients": "Bahan baku milk alami (sumber gula alami 9g), tanpa gula pasir tambahan."
   },
   {
     "id": "you-c1000-orange-glass",
@@ -9423,7 +9783,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Djojonegoro C-1000",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "del-monte-pineapple-can",
@@ -9475,7 +9837,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Lasallefood Indonesia",
+    "ingredients": "Bahan baku juice alami (sumber gula alami 24g), tanpa gula pasir tambahan."
   },
   {
     "id": "nutrisari-sweet-guava-sachet",
@@ -9527,7 +9891,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FFF7ED",
     "colorAccent": "#EA580C",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar juice, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "cimory-yogurt-kardus-pack",
@@ -9579,7 +9945,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "kardus"
+    "bottleType": "kardus",
+    "manufacturer": "PT Cisarua Mountain Dairy Tbk (Cimory)",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nutriville-yogurt-powder-sachet",
@@ -9631,7 +9999,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FDF2F8",
     "colorAccent": "#DB2777",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Heavenly Nutrition Indonesia",
+    "ingredients": "Air/bahan dasar yogurt, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "nescafe-gold-black-glass",
@@ -9683,7 +10053,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Nestlé Indonesia",
+    "ingredients": "Bahan utama kopi murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "delmonte-boba-coffee-can",
@@ -9735,7 +10107,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Lasallefood Indonesia",
+    "ingredients": "Air/bahan dasar kopi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "kopi-tubruk-gadjah-tanpa-gula-sachet",
@@ -9787,7 +10161,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF3C7",
     "colorAccent": "#92400E",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Sumber Kopi Prima",
+    "ingredients": "Bahan utama kopi murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "teh-botol-sosro-glass",
@@ -9839,7 +10215,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "pokka-oolong-unsweetened-can",
@@ -9891,7 +10269,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "PT Pokka Dima International",
+    "ingredients": "Bahan utama teh murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "teh-kotak-jasmine-1000-kardus",
@@ -9943,7 +10323,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#ECFDF5",
     "colorAccent": "#047857",
-    "bottleType": "kardus"
+    "bottleType": "kardus",
+    "manufacturer": "PT Ultrajaya Milk Industry & Trading Company Tbk",
+    "ingredients": "Air/bahan dasar teh, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "malee-coconut-water-can",
@@ -9995,7 +10377,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "Malee Group Public Company Limited",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 11g), tanpa gula pasir tambahan."
   },
   {
     "id": "hydro-coco-1000-kardus",
@@ -10047,7 +10431,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "kardus"
+    "bottleType": "kardus",
+    "manufacturer": "PT Kalbe Farma Tbk (Kalbe Nutritionals)",
+    "ingredients": "Bahan baku ice coconut alami (sumber gula alami 40g), tanpa gula pasir tambahan."
   },
   {
     "id": "nutrisari-kelapa-muda-sachet",
@@ -10099,7 +10485,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0FDFA",
     "colorAccent": "#0F766E",
-    "bottleType": "sachet"
+    "bottleType": "sachet",
+    "manufacturer": "PT Nutrifood Indonesia",
+    "ingredients": "Air/bahan dasar ice coconut, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "tebs-tea-cooler-glass",
@@ -10151,7 +10539,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Sinar Sosro",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "aw-sarsaparilla-plastic",
@@ -10203,7 +10593,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#FEF2F2",
     "colorAccent": "#DC2626",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Coca-Cola Bottling Indonesia",
+    "ingredients": "Air/bahan dasar soda, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "you-c1000-isotonic-water-plastic",
@@ -10255,7 +10647,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "bottle"
+    "bottleType": "bottle",
+    "manufacturer": "PT Djojonegoro C-1000",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "red-bull-gold-can",
@@ -10307,7 +10701,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#EEF2FF",
     "colorAccent": "#4338CA",
-    "bottleType": "can"
+    "bottleType": "can",
+    "manufacturer": "Red Bull GmbH",
+    "ingredients": "Air/bahan dasar isotonik & energi, gula tambahan, perisa, dan bahan pelengkap sesuai label Informasi Nilai Gizi BPOM."
   },
   {
     "id": "equil-natural-glass",
@@ -10359,7 +10755,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "glass"
+    "bottleType": "glass",
+    "manufacturer": "PT Equilindo Lestari",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   },
   {
     "id": "aqua-cube-kardus-pack",
@@ -10411,7 +10809,9 @@ const PRODUCTS = [
     ],
     "colorBg": "#F0F9FF",
     "colorAccent": "#0284C7",
-    "bottleType": "kardus"
+    "bottleType": "kardus",
+    "manufacturer": "PT Tirta Investama (Danone-AQUA)",
+    "ingredients": "Bahan utama air mineral murni tanpa tambahan gula pasir maupun pemanis buatan (cek label kemasan untuk rincian lengkap)."
   }
 ];
 

@@ -1,4 +1,4 @@
-# Sugar Check! v27 — Folder Project Web Lengkap
+# Sugar Check! v28 — Folder Project Web Lengkap
 
 Aplikasi web **Sugar Check!** berbasis `web-tahap revisi.zip` (UI/UX v13 web & HP dipertahankan, serta logika Scanner & Kamera Live 100% utuh) dengan seluruh pembaruan final:
 
@@ -8,5 +8,12 @@ Aplikasi web **Sugar Check!** berbasis `web-tahap revisi.zip` (UI/UX v13 web & H
 4. **Katalog Sumber Valid, Notifikasi & Logo Baru:** Daftar sumber resmi aktif, keterangan risiko penyakit akibat kelebihan gula pada banner & modal overlimit, melodi alarm Web Audio API berulang yang berhenti saat klik **"Saya Sudah Minum Air Putih (Hentikan Alarm)"**, serta logo SVG Sugar Check! dan avatar SVG Gulu AI terbaru.
 
 ## Cara Menjalankan & Deploy ke Link Web HTTPS
-1. **Lokal (VS Code):** Ekstrak `sugar-check-vscode-v27.zip`, buka folder `sugar-check-vscode-v27`, lalu jalankan **Live Server** (`http://localhost:5500/index.html`).
-2. **GitHub Pages (HTTPS untuk Laptop & HP):** Upload seluruh isi di dalam folder `sugar-check-vscode-v27` (`index.html`, `style.css`, `data.js`, `app.js`, `README.md`, dan folder `assets/`) langsung ke *root* branch `main` repository GitHub Pages, lalu aktifkan **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.
+1. **Lokal (VS Code):** Ekstrak `sugar-check-vscode-v28.zip`, buka folder `sugar-check-vscode-v28`, lalu jalankan **Live Server** (`http://localhost:5500/index.html`).
+2. **GitHub Pages (HTTPS untuk Laptop & HP):** Upload seluruh isi di dalam folder `sugar-check-vscode-v28` (`index.html`, `style.css`, `data.js`, `app.js`, `README.md`, dan folder `assets/`) langsung ke *root* branch `main` repository GitHub Pages, lalu aktifkan **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.
+
+
+## Pembaruan v28 (Live-First Open Food Facts & Informasi Produk Lengkap)
+- Prioritas **Live-First** ke Open Food Facts saat online dengan perhitungan presisi 1 desimal dari data per 100 ml, dan *fallback* otomatis ke katalog lokal 200 produk saat offline.
+- Kartu **Informasi Produk** lengkap di Gulu AI: Merek & Varian, Ukuran & Kemasan, Produsen, Komposisi, Informasi Gizi per 100 ml, serta tautan aktif ke Open Food Facts.
+- 4 bagian analisis terstruktur (Status, Dampak Harian, Bedah Komposisi & Takaran Saji dengan deteksi posisi gula, serta 5 Rekomendasi Lebih Rendah Gula).
+- Sinkronisasi `manufacturer` dan `ingredients` pada 200 produk lokal di `data.js`.

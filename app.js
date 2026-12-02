@@ -2405,88 +2405,235 @@ function handleManualPhotoUpload(event) {
 // Pencocokan Barcode 2 Lapis (Lokal 49 Produk -> Open Food Facts REST API -> Penjelasan & Rekomendasi)
 async function lookupBarcodeAndSendToGulu(barcode, capturedImageUrl = null, sourceType = 'Kamera') {
   const cleanCode = String(barcode || '').trim();
+  const localBarcodeMatch = PRODUCTS.find(p => Array.isArray(p.barcodes) && p.barcodes.includes(cleanCode)) || null;
 
-  // Lapis 1: Cek database lokal (49 produk)
-  const localMatch = PRODUCTS.find(p => Array.isArray(p.barcodes) && p.barcodes.includes(cleanCode));
-  if (localMatch) {
-    addRecentlyViewed(localMatch.id);
+  // STRATEGI LIVE-FIRST: Cek Open Food Facts secara real-time terlebih dahulu saat online
+  showToast(`Memverifikasi barcode ${cleanCode} secara live (Open Food Facts)...`, 'info');
+  let offProductData = null;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5500);
+    const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(cleanCode)}.json`, {
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.status === 1 && data.product) {
+        offProductData = data.product;
+      }
+    }
+  } catch (err) {
+    // Offline atau timeout -> lanjut otomatis ke fallback katalog lokal
+  }
+
+  if (offProductData) {
+    const prod = offProductData;
+    const n = prod.nutriments || {};
+    const offName = (prod.product_name_id || prod.product_name || prod.product_name_en || prod.generic_name_id || prod.generic_name || '').trim();
+    const offBrand = (prod.brands || '').split(',')[0].trim();
+    const localMatch = localBarcodeMatch || matchOffProductToLocalCatalog(offName, offBrand);
+
+    const name = offName || (localMatch ? localMatch.name : `Minuman Kemasan (${cleanCode})`);
+    const brand = offBrand || (localMatch ? localMatch.brand : 'Merek Luar Katalog');
+    const manufacturer = (prod.brand_owner || prod.manufacturing_places || (localMatch && localMatch.manufacturer) || prod.brands || brand).trim();
+    const ingredients = (prod.ingredients_text_id || prod.ingredients_text_en || prod.ingredients_text || (localMatch && localMatch.ingredients) || '').trim();
+    const packagingDesc = (prod.packaging_text_id || prod.packaging_text || prod.packaging || '').trim();
+    const qtyStr = (prod.quantity || (localMatch ? localMatch.size : '') || '250 ml').trim();
+    const volMatch = String(qtyStr).match(/(\d+(?:[.,]\d+)?)\s*(ml|l|g)/i);
+    let volNum = localMatch ? Number(localMatch.volumeMl) : 250;
+    if (volMatch) {
+      const parsedVol = parseFloat(volMatch[1].replace(',', '.'));
+      volNum = volMatch[2].toLowerCase() === 'l' ? Math.round(parsedVol * 1000) : parsedVol;
+    }
+    const factor = volNum / 100;
+
+    // Ekstrak nilai gizi per 100 ml secara presisi dari Open Food Facts
+    const hasSugar100 = n.sugars_100g !== undefined && n.sugars_100g !== null && n.sugars_100g !== '';
+    const hasSugarServ = n.sugars_serving !== undefined && n.sugars_serving !== null && n.sugars_serving !== '';
+    const hasCal100 = (n['energy-kcal_100g'] !== undefined && n['energy-kcal_100g'] !== null) || (n.energy_100g !== undefined && n.energy_100g !== null);
+    const hasCalServ = n['energy-kcal_serving'] !== undefined && n['energy-kcal_serving'] !== null;
+
+    const cal100 = n['energy-kcal_100g'] !== undefined ? Number(n['energy-kcal_100g']) : (n.energy_100g !== undefined ? Number(n.energy_100g) / 4.184 : (hasCalServ ? Number(n['energy-kcal_serving']) / factor : 0));
+    const sugar100 = hasSugar100 ? Number(n.sugars_100g) : (hasSugarServ ? Number(n.sugars_serving) / factor : (n.sugars !== undefined ? Number(n.sugars) : 0));
+    const carbs100 = n.carbohydrates_100g !== undefined ? Number(n.carbohydrates_100g) : (n.carbohydrates_serving !== undefined ? Number(n.carbohydrates_serving) / factor : 0);
+    const fat100 = n.fat_100g !== undefined ? Number(n.fat_100g) : (n.fat_serving !== undefined ? Number(n.fat_serving) / factor : 0);
+    const satFat100 = n['saturated-fat_100g'] !== undefined ? Number(n['saturated-fat_100g']) : (n['saturated-fat_serving'] !== undefined ? Number(n['saturated-fat_serving']) / factor : 0);
+    const protein100 = n.proteins_100g !== undefined ? Number(n.proteins_100g) : (n.proteins_serving !== undefined ? Number(n.proteins_serving) / factor : 0);
+    const sodium100Mg = (n.sodium_100g !== undefined ? Number(n.sodium_100g) : (n.sodium_serving !== undefined ? Number(n.sodium_serving) / factor : 0)) * 1000;
+
+    // Hitung total per kemasan dengan presisi 1 desimal (misal 7,5 × 3,5 = 26,3g)
+    const sugarTotal = roundOneDec(hasSugar100 ? sugar100 * factor : (hasSugarServ ? Number(n.sugars_serving) : sugar100 * factor));
+    const caloriesTotal = roundOneDec(hasCal100 ? cal100 * factor : (hasCalServ ? Number(n['energy-kcal_serving']) : cal100 * factor));
+    const carbsTotal = roundOneDec(n.carbohydrates_100g !== undefined ? carbs100 * factor : (n.carbohydrates_serving !== undefined ? Number(n.carbohydrates_serving) : 0));
+    const fatTotal = roundOneDec(n.fat_100g !== undefined ? fat100 * factor : (n.fat_serving !== undefined ? Number(n.fat_serving) : 0));
+    const satFatTotal = roundOneDec(n['saturated-fat_100g'] !== undefined ? satFat100 * factor : (n['saturated-fat_serving'] !== undefined ? Number(n['saturated-fat_serving']) : 0));
+    const proteinTotal = roundOneDec(n.proteins_100g !== undefined ? protein100 * factor : (n.proteins_serving !== undefined ? Number(n.proteins_serving) : 0));
+    const sodiumTotal = Math.round(n.sodium_100g !== undefined ? sodium100Mg * factor : ((Number(n.sodium_serving) || 0) * 1000));
+
+    const hasOffNutrition = Boolean(hasSugar100 || hasSugarServ || hasCal100 || hasCalServ || sugarTotal > 0 || caloriesTotal > 0 || carbsTotal > 0 || fatTotal > 0 || proteinTotal > 0);
+    const predictedCategory = localMatch ? localMatch.category : predictCategoryFromText(`${name} ${brand} ${prod.categories || ''}`);
+    const offUrl = `https://world.openfoodfacts.org/product/${encodeURIComponent(cleanCode)}`;
+
+    if (hasOffNutrition) {
+      if (localMatch) addRecentlyViewed(localMatch.id);
+      const isNaturalCat = predictedCategory === 'Milk' || predictedCategory === 'Ice Coconut';
+      const natSugar = localMatch && localMatch.addedSugar === 0 ? sugarTotal : (isNaturalCat ? roundOneDec(Math.min(sugarTotal, 10)) : 0);
+      const addSugar = roundOneDec(Math.max(sugarTotal - natSugar, 0));
+      const servings = localMatch ? localMatch.servingsPerPack : 1;
+
+      sendScanResultToGulu({
+        foundInCatalog: Boolean(localMatch),
+        hasOffNutrition: true,
+        sourceType: 'openfoodfacts',
+        sourceName: 'Open Food Facts Indonesia',
+        sourceUrl: offUrl,
+        sourceLabel: `Scan ${sourceType} • Open Food Facts (Live)`,
+        barcode: cleanCode,
+        capturedImageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || null,
+        product: {
+          id: localMatch ? localMatch.id : `ext-${cleanCode}`,
+          name,
+          brand,
+          manufacturer,
+          ingredients,
+          packagingDesc: packagingDesc || (localMatch ? getPackagingLabelId(localMatch) : 'botol plastik'),
+          category: predictedCategory,
+          packagingType: localMatch ? localMatch.packagingType : 'rtd',
+          size: qtyStr,
+          volumeMl: volNum,
+          sugarPerPack: sugarTotal,
+          servingsPerPack: servings,
+          sugarPerServing: roundOneDec(sugarTotal / Math.max(1, servings)),
+          sugarPer100ml: roundOneDec(sugar100),
+          naturalSugar: natSugar,
+          addedSugar: addSugar,
+          sweetenerType: localMatch ? localMatch.sweetenerType : (sugarTotal === 0 ? 'tanpa_pemanis' : 'gula_tambahan'),
+          calories: caloriesTotal,
+          fat: fatTotal,
+          satFat: satFatTotal,
+          carbs: carbsTotal,
+          protein: proteinTotal,
+          sodium: sodiumTotal,
+          per100ml: {
+            calories: roundOneDec(cal100),
+            carbs: roundOneDec(carbs100),
+            sugar: roundOneDec(sugar100),
+            fat: roundOneDec(fat100),
+            protein: roundOneDec(protein100),
+            sodiumMg: Math.round(sodium100Mg)
+          },
+          colorBg: localMatch ? localMatch.colorBg : '#F4F7F5',
+          colorAccent: localMatch ? localMatch.colorAccent : '#0B3B36',
+          bottleType: localMatch ? localMatch.bottleType : 'bottle',
+          imageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || '',
+          summary: `Data gizi diambil secara live dari Open Food Facts untuk ${name} (${qtyStr}).`,
+          servingNote: `Berdasarkan nilai gizi per 100 ml (${formatNumId(sugar100)}g gula & ~${formatNumId(cal100)} kkal), total 1 kemasan (${qtyStr}) setara ${formatNumId(sugarTotal)}g gula (≈ ${toTeaspoons(sugarTotal)} sendok teh) dan ${formatNumId(caloriesTotal)} kkal.`,
+          sugarTypeNote: ingredients
+            ? (analyzeSugarPositionInIngredients(ingredients) || 'Periksa daftar komposisi di atas untuk memastikan sumber gula tambahannya.')
+            : (localMatch ? localMatch.sugarTypeNote : 'Periksa daftar komposisi pada kemasan untuk memastikan porsi gula tambahannya.')
+        },
+        translatedTerms: []
+      });
+      return;
+    }
+
+    // Open Food Facts menemukan nama/komposisi produk, tetapi data nutrisinya kosong:
+    // Jika cocok dengan katalog lokal 200 produk -> gabungkan metadata live OFF + gizi terverifikasi lokal!
+    if (localMatch) {
+      addRecentlyViewed(localMatch.id);
+      sendScanResultToGulu({
+        foundInCatalog: true,
+        hasOffNutrition: false,
+        sourceType: 'hybrid',
+        sourceName: 'Open Food Facts + Database Sugar Check!',
+        sourceUrl: offUrl,
+        sourceLabel: `Scan ${sourceType} • Open Food Facts + Database Sugar Check!`,
+        barcode: cleanCode,
+        capturedImageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || null,
+        product: {
+          ...localMatch,
+          name: offName || localMatch.name,
+          brand: offBrand || localMatch.brand,
+          manufacturer: manufacturer || localMatch.manufacturer,
+          ingredients: ingredients || localMatch.ingredients,
+          packagingDesc: packagingDesc || getPackagingLabelId(localMatch),
+          per100ml: buildPer100mlFromProduct(localMatch),
+          imageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || ''
+        },
+        translatedTerms: []
+      });
+      return;
+    }
+
+    // Produk luar katalog yang benar-benar belum ada nutrisinya di OFF -> jujur tanpa 0g palsu, tapi tetap tampilkan Informasi Produk
     sendScanResultToGulu({
-      foundInCatalog: true,
-      sourceLabel: `Scan ${sourceType} • Database Sugar Check!`,
+      foundInCatalog: false,
+      isUnknown: true,
+      missingExternalNutrition: true,
+      hasOffNutrition: false,
+      sourceType: 'openfoodfacts',
+      sourceName: 'Open Food Facts Indonesia',
+      sourceUrl: offUrl,
+      sourceLabel: `Scan ${sourceType} • Open Food Facts (Data Gizi Belum Lengkap)`,
       barcode: cleanCode,
-      capturedImageUrl: capturedImageUrl,
-      product: { ...localMatch, imageUrl: capturedImageUrl || null },
+      capturedImageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || null,
+      product: {
+        id: `ext-${cleanCode}`,
+        name,
+        brand,
+        manufacturer,
+        ingredients,
+        packagingDesc: packagingDesc || 'kemasan',
+        category: predictedCategory,
+        size: qtyStr,
+        volumeMl: volNum,
+        sugarPerPack: 0,
+        servingsPerPack: 1,
+        sugarPerServing: 0,
+        naturalSugar: 0,
+        addedSugar: 0,
+        calories: 0, fat: 0, satFat: 0, carbs: 0, protein: 0, sodium: 0,
+        colorBg: '#F4F7F5', colorAccent: '#0B3B36', bottleType: 'bottle',
+        imageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || '',
+        summary: `Produk "${name}" (${brand}) ditemukan di Open Food Facts, tetapi data tabel nilai gizinya belum terisi di database tersebut. Supaya tetap akurat, Gulu tidak menampilkan angka 0g palsu.`,
+        servingNote: 'Kamu bisa cek cepat langsung di tabel Informasi Nilai Gizi belakang kemasan dengan rumus: Gula Total × Jumlah Sajian per Kemasan.',
+        sugarTypeNote: 'Lihat daftar komposisi di atas atau tempel teks label di tab Teks Label Asing untuk analisis instan.'
+      },
       translatedTerms: []
     });
     return;
   }
 
-  // Lapis 2: Fallback Open Food Facts REST API
-  showToast(`Mencari barcode ${cleanCode} di database global Open Food Facts...`, 'info');
-  try {
-    const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(cleanCode)}.json`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.status === 1 && data.product) {
-        const prod = data.product;
-        const n = prod.nutriments || {};
-        const name = prod.product_name || prod.product_name_id || prod.product_name_en || `Minuman Kemasan (${cleanCode})`;
-        const brand = (prod.brands || 'Merek Luar Katalog').split(',')[0].trim();
-        const qtyStr = prod.quantity || '250 ml';
-        const volMatch = String(qtyStr).match(/(\d+(?:\.\d+)?)\s*(ml|g)/i);
-        const volNum = volMatch ? parseFloat(volMatch[1]) : 250;
-        const factor = volNum / 100;
+  // FALLBACK LOKAL (Mode Offline / Barcode belum tersedia di Open Food Facts): Cek katalog 200 produk
+  if (localBarcodeMatch) {
+    addRecentlyViewed(localBarcodeMatch.id);
+    sendScanResultToGulu({
+      foundInCatalog: true,
+      sourceType: 'local',
+      sourceName: 'Database Terverifikasi Sugar Check! (Mode Lokal)',
+      sourceUrl: null,
+      sourceLabel: `Scan ${sourceType} • Database Sugar Check!`,
+      barcode: cleanCode,
+      capturedImageUrl: capturedImageUrl,
+      product: {
+        ...localBarcodeMatch,
+        packagingDesc: getPackagingLabelId(localBarcodeMatch),
+        per100ml: buildPer100mlFromProduct(localBarcodeMatch),
+        imageUrl: capturedImageUrl || localBarcodeMatch.imageUrl || ''
+      },
+      translatedTerms: []
+    });
+    return;
+  }
 
-        const hasSugarVal = (n.sugars_serving !== undefined && n.sugars_serving !== null) || (n.sugars_100g !== undefined && n.sugars_100g !== null) || (n.sugars !== undefined && n.sugars !== null);
-        const hasCalVal = (n['energy-kcal_serving'] !== undefined && n['energy-kcal_serving'] !== null) || (n['energy-kcal_100g'] !== undefined && n['energy-kcal_100g'] !== null) || (n['energy-kcal'] !== undefined && n['energy-kcal'] !== null) || (n.energy_100g !== undefined && n.energy_100g !== null);
-        const sugarRaw = n.sugars_serving ?? (n.sugars_100g !== undefined ? n.sugars_100g * factor : (n.sugars !== undefined ? n.sugars * factor : 0));
-        const calFromKj = n.energy_100g !== undefined ? (n.energy_100g / 4.184) * factor : 0;
-        const calRaw = n['energy-kcal_serving'] ?? (n['energy-kcal_100g'] !== undefined ? n['energy-kcal_100g'] * factor : (n['energy-kcal'] !== undefined ? n['energy-kcal'] * factor : calFromKj));
-        const sugar = Math.round(Number(sugarRaw) || 0);
-        const calories = Math.round(Number(calRaw) || 0);
-        const fat = Number((Number(n.fat_serving ?? ((n.fat_100g || 0) * factor)) || 0).toFixed(1));
-        const satFat = Number((Number(n['saturated-fat_serving'] ?? ((n['saturated-fat_100g'] || 0) * factor)) || 0).toFixed(1));
-        const carbs = Math.round(Number(n.carbohydrates_serving ?? ((n.carbohydrates_100g || 0) * factor)) || 0);
-        const protein = Number((Number(n.proteins_serving ?? ((n.proteins_100g || 0) * factor)) || 0).toFixed(1));
-        const sodiumMg = Math.round((Number(n.sodium_serving ?? ((n.sodium_100g || 0) * factor)) || 0) * 1000);
-        const predictedCategory = predictCategoryFromText(`${name} ${brand} ${prod.categories || ''}`);
-        const hasOffNutrition = Boolean(hasSugarVal || hasCalVal || sugar > 0 || calories > 0 || carbs > 0 || fat > 0 || protein > 0);
-
-        sendScanResultToGulu({
-          foundInCatalog: false,
-          hasOffNutrition: hasOffNutrition,
-          sourceLabel: `Scan ${sourceType} • Open Food Facts`,
-          barcode: cleanCode,
-          capturedImageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || null,
-          product: {
-            id: `ext-${cleanCode}`,
-            name,
-            brand,
-            category: predictedCategory,
-            size: qtyStr,
-            sugarPerPack: sugar,
-            servingsPerPack: 1,
-            sugarPerServing: sugar,
-            naturalSugar: predictedCategory === 'Milk' || predictedCategory === 'Ice Coconut' ? Math.min(sugar, 10) : 0,
-            addedSugar: predictedCategory === 'Milk' || predictedCategory === 'Ice Coconut' ? Math.max(sugar - 10, 0) : sugar,
-            calories, fat, satFat, carbs, protein, sodium: sodiumMg,
-            colorBg: '#F4F7F5', colorAccent: '#0B3B36', bottleType: 'bottle',
-            imageUrl: capturedImageUrl || prod.image_front_small_url || prod.image_url || null,
-            summary: `Produk ini tidak ada di katalog lokal kita, namun Gulu menemukan datanya dari Open Food Facts dan memprediksinya masuk kategori ${predictedCategory}.`,
-            servingNote: `Estimasi total gizi dihitung berdasarkan ukuran kemasan ${qtyStr} dengan total ${sugar}g gula (${calories} kkal).`,
-            sugarTypeNote: 'Periksa daftar komposisi pada kemasan untuk memastikan porsi gula tambahannya.'
-          },
-          translatedTerms: []
-        });
-        return;
-      }
-    }
-  } catch (err) {}
-
-  // Kondisi produk tidak ada di lokal maupun Open Food Facts -> TETAP JELASKAN & OTOMATIS REKOMENDASIKAN PRODUK KITA
+  // Kondisi produk tidak ada di Open Food Facts maupun katalog lokal -> jujur tanpa 0g palsu + 5 rekomendasi
   sendScanResultToGulu({
     foundInCatalog: false,
     isUnknown: true,
+    sourceType: 'unknown',
+    sourceName: 'Produk Luar Katalog',
+    sourceUrl: null,
     sourceLabel: `Scan ${sourceType} • Produk Luar Katalog`,
     barcode: cleanCode,
     capturedImageUrl: capturedImageUrl,
@@ -2494,6 +2641,9 @@ async function lookupBarcodeAndSendToGulu(barcode, capturedImageUrl = null, sour
       id: `unknown-${cleanCode}`,
       name: `Produk Kemasan (Kode ${cleanCode})`,
       brand: 'Belum Terdaftar di Database',
+      manufacturer: 'Belum teridentifikasi',
+      ingredients: '',
+      packagingDesc: 'kemasan',
       category: 'Teh',
       size: 'Kemasan',
       sugarPerPack: 0, servingsPerPack: 1, sugarPerServing: 0,
@@ -2501,9 +2651,9 @@ async function lookupBarcodeAndSendToGulu(barcode, capturedImageUrl = null, sour
       calories: 0, fat: 0, satFat: 0, carbs: 0, protein: 0, sodium: 0,
       colorBg: '#FEF9EC', colorAccent: '#CA8A04', bottleType: 'bottle',
       imageUrl: capturedImageUrl,
-      summary: `Kode barcode ${cleanCode} berhasil terbaca, tetapi produk ini belum terdaftar dalam database Sugar Check! maupun Open Food Facts.`,
-      servingNote: 'Penjelasan cara cek manual: lihat baris "Gula / Total Sugars" di tabel gizi belakang kemasan, lalu kalikan dengan jumlah "Sajian per Kemasan". Jika hasilnya ≤ 5g masuk kategori Hijau (aman), 6–15g Kuning (sedang), dan > 15g Merah (tinggi gula).',
-      sugarTypeNote: 'Supaya pilihanmu tetap aman dan rendah gula hari ini, Gulu langsung siapkan rekomendasi minuman rendah gula yang sudah terverifikasi di katalog Sugar Check! di bawah ini.'
+      summary: `Kode barcode ${cleanCode} berhasil terbaca, tetapi produk ini belum terdaftar dalam database Open Food Facts maupun Sugar Check!.`,
+      servingNote: 'Cara cek manual: lihat baris "Gula / Total Sugars" di tabel gizi belakang kemasan, lalu kalikan dengan jumlah "Sajian per Kemasan" (Gula Total × Jumlah Sajian). Jika hasilnya ≤ 5g masuk kategori Hijau (aman), 6–15g Kuning (sedang), dan > 15g Merah (tinggi gula).',
+      sugarTypeNote: 'Supaya pilihanmu tetap aman hari ini, Gulu siapkan 5 rekomendasi minuman rendah gula yang sudah terverifikasi di bawah ini.'
     },
     translatedTerms: []
   });
@@ -2855,8 +3005,8 @@ function buildSmartSwapReason(recProduct, sourceProduct, isUnknownSource) {
     parts.push(`hanya ${recProduct.sugarPerPack}g gula (≈ ${toTeaspoons(recProduct.sugarPerPack)} sdt)`);
   }
   if (!isUnknownSource && sourceProduct && sourceProduct.sugarPerPack > recProduct.sugarPerPack) {
-    const saved = sourceProduct.sugarPerPack - recProduct.sugarPerPack;
-    parts.push(`lebih hemat ${saved}g gula (≈ ${toTeaspoons(saved)} sdt) dibanding ${sourceProduct.name}`);
+    const saved = roundOneDec(sourceProduct.sugarPerPack - recProduct.sugarPerPack);
+    parts.push(`lebih hemat ${formatNumId(saved)}g gula (≈ ${toTeaspoons(saved)} sdt) dibanding ${sourceProduct.name}`);
   }
   if (sourceProduct && recProduct.category === sourceProduct.category) {
     parts.push(`masih satu kategori (${recProduct.category})`);
@@ -2964,35 +3114,15 @@ function matchOffProductToLocalCatalog(offName, offBrand) {
 
 function sendScanResultToGulu(scanPayload) {
   const scanKey = `scan-${Date.now()}`;
-  let p = scanPayload.product || {};
+  const p = scanPayload.product || {};
 
-  const isFromOFF = String(scanPayload.sourceLabel || '').toLowerCase().includes('open food facts');
-  if (isFromOFF && !scanPayload.foundInCatalog) {
-    // 1. Coba cocokkan nama & merek dari Open Food Facts ke katalog 200 produk lokal kita
-    const catalogMatch = matchOffProductToLocalCatalog(p.name, p.brand);
-    const allNutrientsZero = (Number(p.sugarPerPack) || 0) === 0 && (Number(p.calories) || 0) === 0 && (Number(p.carbs) || 0) === 0 && (Number(p.fat) || 0) === 0 && (Number(p.protein) || 0) === 0 && (Number(p.sodium) || 0) === 0;
-    const nameLooksZero = /water|air\s*mineral|mineral|tawar|zero|unsweetened|black|ocha|plain/i.test(`${p.name || ''} ${p.brand || ''}`);
-
-    if (catalogMatch) {
-      // Gabungkan nama hasil scan + data gizi terverifikasi dari katalog 200 produk
-      scanPayload.foundInCatalog = true;
-      scanPayload.isUnknown = false;
-      scanPayload.sourceLabel = 'Scan Barcode • Open Food Facts + Database Sugar Check!';
-      scanPayload.product = {
-        ...catalogMatch,
-        imageUrl: scanPayload.capturedImageUrl || p.imageUrl || catalogMatch.imageUrl || ''
-      };
-      p = scanPayload.product;
-    } else if ((scanPayload.hasOffNutrition === false || allNutrientsZero) && !nameLooksZero) {
-      // Produk luar katalog yang benar-benar belum ada data gizinya di Open Food Facts
-      scanPayload.isUnknown = true;
-      scanPayload.missingExternalNutrition = true;
-      p.summary = `Produk "${p.name}" (${p.brand}) ditemukan dari pencarian barcode Open Food Facts, tetapi data nilai gizinya belum terisi di database tersebut. Supaya tetap akurat, Gulu tidak menampilkan angka 0g palsu.`;
-      p.servingNote = 'Kamu bisa cek cepat langsung di tabel Informasi Nilai Gizi belakang kemasan dengan rumus: Gula Total × Jumlah Sajian per Kemasan.';
-    } else {
-      // Open Food Facts memiliki data gizi valid -> tampilkan nama, data lengkap, analisis, dan rekomendasi lebih rendah gula
-      scanPayload.isUnknown = false;
-    }
+  // Pastikan metadata per100ml, packagingDesc, dan manufacturer selalu siap ditampilkan
+  if (!p.packagingDesc) p.packagingDesc = getPackagingLabelId(p);
+  if (!p.per100ml && !scanPayload.isUnknown) p.per100ml = buildPer100mlFromProduct(p);
+  if (!scanPayload.sourceName) {
+    scanPayload.sourceName = scanPayload.foundInCatalog
+      ? 'Database Terverifikasi Sugar Check!'
+      : (scanPayload.sourceLabel || 'Analisis Label Gulu AI');
   }
 
   appState.lastScanRegistry[scanKey] = scanPayload;
@@ -3142,8 +3272,10 @@ function renderChatMessages(isTyping = false) {
       const p = pl.product;
       const st = getSugarStatus(p.sugarPerPack);
       const pct = toDailyPercent(p.sugarPerPack);
-      const afterDrinkTotal = todayTotal + (Number(p.sugarPerPack) || 0);
-      const remainingAfter = Math.max(userLimit - afterDrinkTotal, 0);
+      const afterDrinkTotal = roundOneDec(todayTotal + (Number(p.sugarPerPack) || 0));
+      const remainingAfter = roundOneDec(Math.max(userLimit - afterDrinkTotal, 0));
+      const per100 = !pl.isUnknown ? buildPer100mlFromProduct(p) : null;
+      const sugarPosNote = analyzeSugarPositionInIngredients(p.ingredients || '');
 
       // Computer Vision quality badge
       const cvHtml = pl.cvCheck ? (
@@ -3160,14 +3292,14 @@ function renderChatMessages(isTyping = false) {
 
       const mediaHtml = pl.capturedImageUrl
         ? `<div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-             <img src="${pl.capturedImageUrl}" alt="${escapeHtml(p.name)}" class="w-full max-h-64 sm:max-h-72 object-contain mx-auto bg-slate-900/5" />
+             <img src="${pl.capturedImageUrl}" alt="${escapeHtml(p.name)}" class="w-full max-h-60 sm:max-h-68 object-contain mx-auto bg-slate-900/5" />
              <div class="px-3.5 py-1.5 bg-white/90 border-t border-slate-200/70 text-xs font-medium text-slate-500 flex items-center justify-between">
                <span>Foto dari ${escapeHtml(pl.sourceLabel)}</span>
                ${pl.barcode ? `<span class="font-mono text-slate-400">${escapeHtml(pl.barcode)}</span>` : ''}
              </div>
            </div>`
-        : `<div class="w-full py-6 px-4 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-4 border border-slate-200/70" style="background: linear-gradient(135deg, ${p.colorBg} 0%, #FFFFFF 100%)">
-             <div class="bottle-float shrink-0">${renderProductVisual(p, 'w-24 h-24 sm:w-28 sm:h-28')}</div>
+        : `<div class="w-full py-5 px-4 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-4 border border-slate-200/70" style="background: linear-gradient(135deg, ${p.colorBg || '#F4F7F5'} 0%, #FFFFFF 100%)">
+             <div class="bottle-float shrink-0">${renderProductVisual(p, 'w-20 h-20 sm:w-24 sm:h-24')}</div>
              <div class="text-center sm:text-left space-y-1">
                <div class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">${escapeHtml(p.brand)} &bull; Kategori ${escapeHtml(p.category)}</div>
                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${escapeHtml(p.name)}</h3>
@@ -3175,12 +3307,65 @@ function renderChatMessages(isTyping = false) {
              </div>
            </div>`;
 
-      const titleWhenPhoto = pl.capturedImageUrl ? `
-        <div class="space-y-0.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">${escapeHtml(p.brand)} &bull; Kategori ${escapeHtml(p.category)}</div>
-          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${escapeHtml(p.name)}</h3>
+      // BLOK "INFORMASI PRODUK" LENGKAP (Merek & Varian, Ukuran & Kemasan, Produsen, Komposisi, Gizi per 100 ml, Badge & Tautan Sumber Aktif)
+      const sourceOriginLabel = pl.sourceType === 'openfoodfacts'
+        ? 'menurut Open Food Facts'
+        : pl.sourceType === 'hybrid'
+          ? 'menurut Open Food Facts & Database Sugar Check!'
+          : 'menurut Database Sugar Check!';
+
+      const sourceLinkPill = pl.sourceUrl
+        ? `<a href="${escapeHtml(pl.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-[#E6F4F1] border border-slate-200 text-xs font-bold text-[#0B3B36] transition-colors">
+             <span class="w-2 h-2 rounded-full bg-[#059669]"></span>
+             <span>${escapeHtml(pl.sourceName || 'Open Food Facts Indonesia')}</span>
+             <span aria-hidden="true">&#8599;</span>
+           </a>`
+        : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">
+             <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+             <span>${escapeHtml(pl.sourceName || 'Database Sugar Check!')}</span>
+           </span>`;
+
+      const brandVariantDisplay = (p.name && p.brand && p.name.toLowerCase().includes(p.brand.toLowerCase()))
+        ? p.name
+        : `${p.brand ? p.brand + ' — ' : ''}${p.name}`;
+
+      const infoProdukCardHtml = `
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#F8FAF9] border border-slate-200/90 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+            <h4 class="font-display text-sm sm:text-base font-extrabold text-[#0B3B36]">Informasi Produk</h4>
+            ${sourceLinkPill}
+          </div>
+          <ul class="space-y-2 text-[13px] sm:text-[14px] text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2 shrink-0"></span>
+              <span><strong class="text-slate-900">Merek &amp; Varian:</strong> ${escapeHtml(brandVariantDisplay)}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2 shrink-0"></span>
+              <span><strong class="text-slate-900">Ukuran &amp; Kemasan:</strong> ${escapeHtml(p.size || 'Kemasan')}, ${escapeHtml(getPackagingLabelId(p))}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2 shrink-0"></span>
+              <span><strong class="text-slate-900">Produsen:</strong> ${escapeHtml(p.manufacturer || p.brand || 'Belum teridentifikasi')}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2 shrink-0"></span>
+              <span><strong class="text-slate-900">Komposisi (${escapeHtml(sourceOriginLabel)}):</strong> ${escapeHtml(p.ingredients || 'Data komposisi belum tercantum di database — silakan cek bagian komposisi di belakang kemasan.')}</span>
+            </li>
+            ${per100 ? `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-2 shrink-0"></span>
+                <span><strong class="text-slate-900">Informasi Gizi per 100 ml (${escapeHtml(sourceOriginLabel)}):</strong> Energi ~${formatNumId(per100.calories)} kkal, karbohidrat ${formatNumId(per100.carbs)} g, gula <strong>${formatNumId(per100.sugar)} g</strong>, lemak ${formatNumId(per100.fat)} g, protein ${formatNumId(per100.protein)} g.</span>
+              </li>
+            ` : `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                <span><strong class="text-slate-900">Informasi Gizi per 100 ml:</strong> Belum tersedia di database eksternal (Gulu tidak mengisi angka 0g palsu).</span>
+              </li>
+            `}
+          </ul>
         </div>
-      ` : '';
+      `;
 
       const translationHtml = (pl.translatedTerms && pl.translatedTerms.length > 0) ? `
         <div class="p-4 rounded-2xl bg-[#FEF9EC] border border-yellow-300/80 space-y-2.5">
@@ -3196,8 +3381,48 @@ function renderChatMessages(isTyping = false) {
         </div>
       ` : '';
 
-      // Catatan edukasi saset & pemanis buatan otomatis (Skill #3)
+      // 1 & 2. STATUS EVALUASI KADAR GULA + DAMPAK KE CATATAN HARIANMU HARI INI
+      let healthVerdictHtml = '';
+      if (pl.isUnknown) {
+        healthVerdictHtml = `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[13.5px] sm:text-[14.5px] text-slate-800 leading-relaxed space-y-2">
+            <div class="font-bold text-[#0B3B36]">${pl.missingExternalNutrition ? `Produk Ditemukan: ${escapeHtml(p.name)} — Data Gizi Eksternal Belum Lengkap` : 'Data Gizi Belum Tersedia — Gulu Tidak Mengisi 0g Palsu'}</div>
+            <p>${escapeHtml(p.summary)}</p>
+            <p><strong>Cara hitung cepat dari label kemasan:</strong> Kalikan angka <em>Gula Total</em> dengan <em>Jumlah Sajian per Kemasan</em> (<code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-xs">Gula Total × Jumlah Sajian</code>). Jika hasilnya ≤ 5g berarti aman (Hijau), 6–15g sedang (Kuning), dan > 15g tinggi (Merah).</p>
+          </div>
+        `;
+      } else if (p.sugarPerPack <= 5) {
+        const isArt = p.sugarPerPack === 0 && p.sweetenerType === 'pemanis_non_kalori';
+        healthVerdictHtml = `
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-[13.5px] sm:text-[14.5px] text-emerald-950 leading-relaxed space-y-1.5">
+            <div class="font-bold text-emerald-900">1. Status: Sudah Aman &amp; Ramah Batas Harian (Hijau — Rendah Gula)</div>
+            <p>Pilihan ini sudah aman banget, ${escapeHtml(appState.user.name)}! Kadar gulanya hanya <strong>${formatNumId(p.sugarPerPack)}g</strong> per kemasan (≈ ${toTeaspoons(p.sugarPerPack)} sdt, atau <strong>${pct}%</strong> dari target harianmu ${userLimit}g/hari)${isArt ? ' dengan pemanis non-kalori' : ' tanpa lonjakan gula berlebih'}.</p>
+            <p><strong>2. Dampak ke catatan harianmu:</strong> Asupanmu hari ini ${formatNumId(todayTotal)}g; jika diminum habis totalnya menjadi <strong>${formatNumId(afterDrinkTotal)}g / ${userLimit}g</strong> (sisa jatah <strong>${formatNumId(remainingAfter)}g</strong>). Tidak perlu diganti, tapi di bawah tetap ada 5 opsi sejenis yang sama-sama aman.</p>
+          </div>
+        `;
+      } else if (p.sugarPerPack <= 15) {
+        healthVerdictHtml = `
+          <div class="p-4 rounded-2xl bg-yellow-50 border border-yellow-300 text-[13.5px] sm:text-[14.5px] text-yellow-950 leading-relaxed space-y-1.5">
+            <div class="font-bold text-yellow-900">1. Status: Kadar Gula Sedang (Kuning — Aman Dibatasi Secukupnya)</div>
+            <p>Minuman ini mengandung <strong>${formatNumId(p.sugarPerPack)}g gula</strong> per kemasan (≈ ${toTeaspoons(p.sugarPerPack)} sdt), menyumbang <strong>${pct}%</strong> dari target harianmu (${userLimit}g/hari).</p>
+            <p><strong>2. Dampak ke catatan harianmu:</strong> Asupanmu hari ini ${formatNumId(todayTotal)}g; jika diminum habis totalnya naik menjadi <strong>${formatNumId(afterDrinkTotal)}g / ${userLimit}g</strong> (${afterDrinkTotal >= userLimit ? '<strong>sudah mencapai/melewati batas harian — imbangi dengan air putih!</strong>' : `sisa jatah <strong>${formatNumId(remainingAfter)}g</strong>`}).</p>
+          </div>
+        `;
+      } else {
+        healthVerdictHtml = `
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-[13.5px] sm:text-[14.5px] text-rose-950 leading-relaxed space-y-1.5">
+            <div class="font-bold text-rose-900">1. Status: Tinggi Gula (Merah — Sebaiknya Tukar atau Batasi)</div>
+            <p>Satu kemasan ini mengandung <strong>${formatNumId(p.sugarPerPack)}g gula total</strong> (≈ ${toTeaspoons(p.sugarPerPack)} sendok teh), langsung menghabiskan <strong>${pct}%</strong> dari target harianmu (${userLimit}g/hari).</p>
+            <p><strong>2. Dampak ke catatan harianmu:</strong> Asupanmu hari ini ${formatNumId(todayTotal)}g; jika diminum habis totalnya naik menjadi <strong>${formatNumId(afterDrinkTotal)}g / ${userLimit}g</strong> (${afterDrinkTotal >= userLimit ? '<strong>melewati batas harian — pertimbangkan tukar minuman & minum air putih!</strong>' : `sisa jatah tinggal <strong>${formatNumId(remainingAfter)}g</strong>`}).</p>
+          </div>
+        `;
+      }
+
+      // 3. BEDAH KOMPOSISI & TAKARAN SAJI (Otomatis deteksi posisi gula di komposisi + edukasi saset/pemanis/2 sajian)
       const eduNotes = [];
+      if (sugarPosNote) {
+        eduNotes.push(`<strong>Posisi Gula di Komposisi:</strong> ${escapeHtml(sugarPosNote)}`);
+      }
       if (p.packagingType === 'sachet') {
         eduNotes.push('<strong>Catatan Saset Seduh:</strong> Angka gula di atas adalah takaran murni 1 saset sebelum ditambah gula pasir, sirup, atau susu kental manis.');
       }
@@ -3205,88 +3430,50 @@ function renderChatMessages(isTyping = false) {
         eduNotes.push('<strong>Catatan Pemanis Buatan (0g):</strong> Produk ini 0g gula pasir karena memakai pemanis buatan/non-kalori. Lebih aman untuk gula darah dibanding versi manis, tapi tetap utamakan air putih atau minuman tawar alami untuk harian.');
       }
       if (!pl.isUnknown && p.servingsPerPack >= 2) {
-        eduNotes.push(`<strong>Waspada Takaran Saji:</strong> 1 kemasan ini berisi <strong>${p.servingsPerPack} takaran saji</strong> (${p.sugarPerServing}g × ${p.servingsPerPack} = <strong>${p.sugarPerPack}g</strong> jika diminum habis).`);
-      }
-      const eduBoxHtml = eduNotes.length ? `
-        <div class="p-3.5 rounded-2xl bg-[#F4F7F5] border border-slate-200 text-xs sm:text-[13px] text-slate-700 space-y-1.5 leading-relaxed">
-          ${eduNotes.map(n => `<p>${n}</p>`).join('')}
-        </div>
-      ` : '';
-
-      let healthVerdictHtml = '';
-      if (pl.isUnknown) {
-        healthVerdictHtml = `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[13.5px] sm:text-[14.5px] text-slate-800 leading-relaxed space-y-2">
-            <div class="font-bold text-[#0B3B36]">${pl.missingExternalNutrition ? `Produk Ditemukan: ${escapeHtml(p.name)} — Data Gizi Eksternal Belum Lengkap` : 'Data Produk Belum Tersedia di Database — Gulu Tidak Mengisi 0g Palsu'}</div>
-            <p>${escapeHtml(p.summary)}</p>
-            <p><strong>Cara hitung cepat dari label kemasan:</strong> Kalikan angka <em>Gula Total</em> dengan <em>Jumlah Sajian per Kemasan</em> (<code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-xs">Gula Total × Jumlah Sajian</code>). Kalau hasilnya ≤ 5g berarti aman (Hijau), 6–15g sedang (Kuning), dan > 15g tinggi (Merah).</p>
-          </div>
-        `;
-      } else if (p.sugarPerPack <= 5) {
-        const isArt = p.sugarPerPack === 0 && p.sweetenerType === 'pemanis_non_kalori';
-        healthVerdictHtml = `
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-[13.5px] sm:text-[14.5px] text-emerald-950 leading-relaxed space-y-1.5">
-            <div class="font-bold text-emerald-900">Sudah Aman &amp; Ramah Batas Harian (Hijau — Rendah Gula)</div>
-            <p>Pilihan ini sudah bagus banget, ${escapeHtml(appState.user.name)}! Kadar gulanya hanya <strong>${p.sugarPerPack}g</strong> (≈ ${toTeaspoons(p.sugarPerPack)} sdt, atau <strong>${pct}%</strong> dari target harianmu ${userLimit}g)${isArt ? ' dengan pemanis non-kalori' : ' tanpa lonjakan gula berlebih'}.</p>
-            <p><strong>Dampak ke jatah hari ini:</strong> Asupanmu saat ini ${todayTotal}g; kalau minum ini totalnya jadi <strong>${afterDrinkTotal}g / ${userLimit}g</strong> (sisa jatah <strong>${remainingAfter}g</strong>). Tidak perlu diganti, tapi kalau mau variasi yang lebih alami/bersih lagi ada beberapa opsi di bawah.</p>
-          </div>
-        `;
-      } else if (p.sugarPerPack <= 15) {
-        healthVerdictHtml = `
-          <div class="p-4 rounded-2xl bg-yellow-50 border border-yellow-300 text-[13.5px] sm:text-[14.5px] text-yellow-950 leading-relaxed space-y-1.5">
-            <div class="font-bold text-yellow-900">Kadar Gula Sedang (Kuning — Aman Dibatasi Secukupnya)</div>
-            <p>Minuman ini gulanya tidak tergolong tinggi, yaitu <strong>${p.sugarPerPack}g</strong> (≈ ${toTeaspoons(p.sugarPerPack)} sdt, <strong>${pct}%</strong> dari target ${userLimit}g/hari), jadi masih boleh diminum sesekali asal tetap menghitung jatah minuman lain.</p>
-            <p><strong>Dampak ke jatah hari ini:</strong> Jika kamu minum ini sekarang, total harianmu naik dari ${todayTotal}g menjadi <strong>${afterDrinkTotal}g / ${userLimit}g</strong> (${afterDrinkTotal >= userLimit ? '<strong>sudah mencapai/melewati batas harian!</strong>' : `sisa jatah <strong>${remainingAfter}g</strong>`}). Kalau mau yang lebih ringan lagi di kategori <strong>${escapeHtml(p.category)}</strong>, cek opsi di bawah ya.</p>
-          </div>
-        `;
-      } else {
-        healthVerdictHtml = `
-          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-[13.5px] sm:text-[14.5px] text-rose-950 leading-relaxed space-y-1.5">
-            <div class="font-bold text-rose-900">Tinggi Gula (Merah — Sebaiknya Tukar atau Batasi)</div>
-            <p>Satu kemasan ini mengandung <strong>${p.sugarPerPack}g gula</strong> (≈ ${toTeaspoons(p.sugarPerPack)} sendok teh), langsung menyita <strong>${pct}%</strong> dari target harianmu (${userLimit}g/hari).</p>
-            <p><strong>Dampak ke jatah hari ini:</strong> Total gulamu hari ini akan naik dari ${todayTotal}g menjadi <strong>${afterDrinkTotal}g / ${userLimit}g</strong> (${afterDrinkTotal >= userLimit ? '<strong>melewati batas harian — pertimbangkan tukar minuman & minum air putih!</strong>' : `sisa jatah tinggal <strong>${remainingAfter}g</strong>`}). Di bawah ini Gulu pilihkan alternatif di kategori <strong>${escapeHtml(p.category)}</strong> yang gulanya lebih rendah.</p>
-          </div>
-        `;
+        eduNotes.push(`<strong>Waspada Takaran Saji:</strong> 1 kemasan ini berisi <strong>${p.servingsPerPack} takaran saji</strong> (${formatNumId(p.sugarPerServing)}g × ${p.servingsPerPack} ≈ <strong>${formatNumId(p.sugarPerPack)}g</strong> jika diminum habis).`);
       }
 
       const nutritionBlock = pl.isUnknown ? '' : `
         <div class="space-y-3">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-            <div class="bg-[#F8FAF9] rounded-2xl p-3.5">
-              <div class="font-display text-xl font-extrabold ${st.textClass}">${p.sugarPerPack}g</div>
-              <div class="text-xs text-slate-500 mt-0.5">Gula (≈ ${toTeaspoons(p.sugarPerPack)} sdt)</div>
+            <div class="bg-[#F8FAF9] rounded-2xl p-3.5 border border-slate-200/60">
+              <div class="font-display text-xl font-extrabold ${st.textClass}">${formatNumId(p.sugarPerPack)}g</div>
+              <div class="text-xs text-slate-500 mt-0.5">Total Gula (≈ ${toTeaspoons(p.sugarPerPack)} sdt)</div>
             </div>
-            <div class="bg-[#F8FAF9] rounded-2xl p-3.5">
-              <div class="font-display text-xl font-extrabold text-slate-900">${p.calories}</div>
-              <div class="text-xs text-slate-500 mt-0.5">Kalori (kkal)</div>
+            <div class="bg-[#F8FAF9] rounded-2xl p-3.5 border border-slate-200/60">
+              <div class="font-display text-xl font-extrabold text-slate-900">${formatNumId(p.calories)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">Total Kalori (kkal)</div>
             </div>
-            <div class="bg-[#F8FAF9] rounded-2xl p-3.5">
-              <div class="font-display text-xl font-extrabold text-slate-900">${p.fat}g</div>
-              <div class="text-xs text-slate-500 mt-0.5">Lemak (${p.satFat}g jenuh)</div>
+            <div class="bg-[#F8FAF9] rounded-2xl p-3.5 border border-slate-200/60">
+              <div class="font-display text-xl font-extrabold text-slate-900">${formatNumId(p.fat)}g</div>
+              <div class="text-xs text-slate-500 mt-0.5">Lemak (${formatNumId(p.satFat)}g jenuh)</div>
             </div>
-            <div class="bg-[#F8FAF9] rounded-2xl p-3.5">
-              <div class="font-display text-xl font-extrabold text-slate-900">${p.sodium}mg</div>
+            <div class="bg-[#F8FAF9] rounded-2xl p-3.5 border border-slate-200/60">
+              <div class="font-display text-xl font-extrabold text-slate-900">${Math.round(Number(p.sodium) || 0)}mg</div>
               <div class="text-xs text-slate-500 mt-0.5">Natrium</div>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] bg-[#F4F7F5] rounded-xl px-4 py-2.5 text-slate-700">
-            <span>Karbo: <strong>${p.carbs}g</strong></span>
-            <span>Protein: <strong>${p.protein}g</strong></span>
-            <span>Alami / Tambahan: <strong>${p.naturalSugar}g / ${p.addedSugar}g</strong></span>
+            <span>Karbo: <strong>${formatNumId(p.carbs)}g</strong></span>
+            <span>Protein: <strong>${formatNumId(p.protein)}g</strong></span>
+            <span>Alami / Tambahan: <strong>${formatNumId(p.naturalSugar)}g / ${formatNumId(p.addedSugar)}g</strong></span>
             <span>Target ${userLimit}g: <strong class="${st.textClass}">${pct}%</strong></span>
           </div>
-          <p class="text-[14px] sm:text-[15px] text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">Bedah Label &amp; Pemanis:</strong> ${escapeHtml(p.summary)} ${escapeHtml(p.servingNote)} ${escapeHtml(p.sugarTypeNote)}
-          </p>
+          <div class="p-3.5 rounded-2xl bg-[#F4F7F5] border border-slate-200/80 text-xs sm:text-[13.5px] text-slate-700 space-y-1.5 leading-relaxed">
+            <div class="font-bold text-slate-900">3. Bedah Komposisi &amp; Takaran Saji</div>
+            ${eduNotes.map(n => `<p>${n}</p>`).join('')}
+            <p>${escapeHtml(p.servingNote)} ${escapeHtml(p.sugarTypeNote)}</p>
+          </div>
         </div>
       `;
 
+      // 4. 5 REKOMENDASI LEBIH RENDAH GULA (STRICTLY < sugarPerPack, PRIORITAS KATEGORI SAMA)
       const smartRecs = getSmartScanRecommendations(p, Boolean(pl.isUnknown), 5);
       const recHeading = pl.isUnknown
-        ? `5 Rekomendasi Rendah Gula Sejenis (Kategori ${escapeHtml(p.category)})`
+        ? `4. 5 Rekomendasi Rendah Gula Sejenis (Kategori ${escapeHtml(p.category)})`
         : p.sugarPerPack <= 5
-          ? `Opsi Lebih Bersih / Alami Lainnya (Kategori ${escapeHtml(p.category)})`
-          : `5 Rekomendasi Lebih Rendah Gula (< ${p.sugarPerPack}g • Prioritas ${escapeHtml(p.category)})`;
+          ? `4. 5 Opsi Sejenis yang Sama-Sama Aman / Lebih Alami (Kategori ${escapeHtml(p.category)})`
+          : `4. 5 Rekomendasi Lebih Rendah Gula (< ${formatNumId(p.sugarPerPack)}g • Prioritas ${escapeHtml(p.category)})`;
 
       const autoRecHtml = smartRecs.length > 0 ? `
         <div class="space-y-3 pt-1">
@@ -3308,7 +3495,7 @@ function renderChatMessages(isTyping = false) {
                           <span class="text-sm font-bold text-slate-900 truncate">${escapeHtml(r.name)}</span>
                           <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${rst.badgeClass}">${rst.shortLabel}</span>
                         </div>
-                        <div class="text-xs text-slate-600">${escapeHtml(r.brand)} &bull; <strong class="${rst.textClass}">${r.sugarPerPack}g gula</strong> (≈ ${toTeaspoons(r.sugarPerPack)} sdt) &bull; ${r.calories} kkal</div>
+                        <div class="text-xs text-slate-600">${escapeHtml(r.brand)} &bull; <strong class="${rst.textClass}">${formatNumId(r.sugarPerPack)}g gula</strong> (≈ ${toTeaspoons(r.sugarPerPack)} sdt) &bull; ${formatNumId(r.calories)} kkal</div>
                       </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -3334,10 +3521,9 @@ function renderChatMessages(isTyping = false) {
             </div>
             ${cvHtml}
             ${mediaHtml}
-            ${titleWhenPhoto}
+            ${infoProdukCardHtml}
             ${translationHtml}
             ${healthVerdictHtml}
-            ${eduBoxHtml}
             ${nutritionBlock}
             ${autoRecHtml}
             <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
@@ -3347,14 +3533,13 @@ function renderChatMessages(isTyping = false) {
                 </button>
               ` : ''}
               <button type="button" onclick="handleGuluRecommendForScan('${msg.scanKey}')" class="btn-tactile flex-1 py-3 px-4 rounded-xl bg-[#F4F7F5] hover:bg-[#E6F4F1] border border-[#0B3B36]/25 text-[#0B3B36] text-xs sm:text-sm font-bold">
-                Lihat Opsi Lebih Rendah Gula
+                Lihat 5 Opsi Lebih Rendah Gula
               </button>
             </div>
           </div>
         </article>
       `;
     }
-
     if (msg.type === 'recommend_card') {
       const recs = msg.recommendations || [];
       return `
@@ -3635,8 +3820,69 @@ function getDayLog(dateKey) {
   return Array.isArray(appState.dailyHistory[dateKey]) ? appState.dailyHistory[dateKey] : [];
 }
 
+function roundOneDec(val) {
+  const n = Number(val) || 0;
+  return Math.round(n * 10) / 10;
+}
+
+function formatNumId(val) {
+  const r = roundOneDec(val);
+  return Number.isInteger(r) ? String(r) : r.toFixed(1).replace('.', ',');
+}
+
+function getPackagingLabelId(product) {
+  if (!product) return 'kemasan';
+  if (product.packagingDesc && String(product.packagingDesc).trim() !== '') {
+    return String(product.packagingDesc).trim();
+  }
+  const map = {
+    bottle: 'botol plastik',
+    glass: 'botol kaca',
+    can: 'kaleng',
+    carton: 'kotak UHT',
+    kardus: 'kardus',
+    pouch: 'pouch / cup',
+    sachet: 'saset seduh'
+  };
+  return map[product.bottleType] || (product.packagingType === 'sachet' ? 'saset seduh' : 'botol plastik');
+}
+
+function buildPer100mlFromProduct(p) {
+  if (p && p.per100ml && typeof p.per100ml === 'object') return p.per100ml;
+  const vol = Math.max(1, Number(p?.volumeMl) || 250);
+  const f = 100 / vol;
+  return {
+    calories: roundOneDec((Number(p?.calories) || 0) * f),
+    carbs: roundOneDec((Number(p?.carbs) || 0) * f),
+    sugar: p?.sugarPer100ml !== undefined ? roundOneDec(p.sugarPer100ml) : roundOneDec((Number(p?.sugarPerPack) || 0) * f),
+    fat: roundOneDec((Number(p?.fat) || 0) * f),
+    protein: roundOneDec((Number(p?.protein) || 0) * f),
+    sodiumMg: Math.round((Number(p?.sodium) || 0) * f)
+  };
+}
+
+function analyzeSugarPositionInIngredients(ingredientsText) {
+  if (!ingredientsText || typeof ingredientsText !== 'string') return null;
+  const parts = ingredientsText.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+  if (parts.length < 2) return null;
+  const sugarIdx = parts.findIndex(item => /\b(gula|sugar|sukrosa|sucrose|fruktosa|sirup|syrup|dekstrosa|glukosa)\b/i.test(item));
+  if (sugarIdx === -1) return null;
+  const rank = sugarIdx + 1;
+  if (rank === 1) {
+    return 'Gula berada di urutan ke-1 (bahan terbanyak) pada daftar komposisi.';
+  }
+  if (rank === 2) {
+    return `Gula berada di urutan ke-2 komposisi tepat setelah ${parts[0].toLowerCase()}, menandakan porsi gula tambahan cukup dominan.`;
+  }
+  if (rank <= 4) {
+    return `Gula tercatat pada urutan ke-${rank} dalam daftar komposisi.`;
+  }
+  return null;
+}
+
 function getDayTotalSugar(dateKey) {
-  return getDayLog(dateKey).reduce((sum, item) => sum + (Number(item.sugarPerPack) || 0), 0);
+  const sum = getDayLog(dateKey).reduce((acc, item) => acc + (Number(item.sugarPerPack) || 0), 0);
+  return roundOneDec(sum);
 }
 
 function addProductIdToDailyLog(productId) {
